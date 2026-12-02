@@ -589,7 +589,7 @@
         var tdColab = document.createElement("td");
         var colabSelect = document.createElement("select");
         colabSelect.className = "cb-input";
-        ["", "Julio", "Matheus", "Cícero", "Gabriel"].forEach(function (opt) {
+        ["", "Julio", "Matheus", "Cícero", "Gabriel", "Kayan"].forEach(function (opt) {
           var o = document.createElement("option");
           o.value = opt;
           o.textContent = opt || "não informado";
@@ -650,7 +650,7 @@
     if (mostrarColaborador) {
       colabInput = document.createElement("select");
       colabInput.className = "val";
-      ["", "Julio", "Matheus", "Cícero", "Gabriel"].forEach(function (opt) {
+      ["", "Julio", "Matheus", "Cícero", "Gabriel", "Kayan"].forEach(function (opt) {
         var o = document.createElement("option");
         o.value = opt;
         o.textContent = opt || "Colaborador";

@@ -46,7 +46,7 @@ atual.
 | valor         | numeric(12,2)| pode ser negativo (estornos, como na planilha) |
 | situacao      | text         | `pago` \| `pendente` |
 | data          | date         | |
-| colaborador   | text         | opcional — quem na equipe do vendedor fechou essa venda: `Julio`, `Matheus`, `Cícero` ou `Gabriel` |
+| colaborador   | text         | opcional — quem na equipe do vendedor fechou essa venda: `Julio`, `Matheus`, `Cícero`, `Gabriel` ou `Kayan` |
 | valor_seguro         | numeric(12,2) | opcional — Prêmio Total do seguro/apólice dessa venda |
 | percentual_comissao  | numeric(5,2)  | opcional — % de comissão sobre o Prêmio Líquido |
 | percentual_vendedor  | numeric(5,2)  | opcional — % da comissão líquida que fica com o vendedor (contratos podem ser meio a meio ou outra divisão) |
