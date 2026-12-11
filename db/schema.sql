@@ -53,7 +53,7 @@ create table comissoes (
     valor         numeric(12,2) not null,
     situacao      text not null default 'pendente' check (situacao in ('pago', 'pendente')),
     data          date not null,
-    colaborador   text check (colaborador in ('Julio', 'Matheus', 'Cícero', 'Gabriel', 'Kayan')),
+    colaborador   text check (colaborador in ('Julio', 'Matheus', 'Cícero', 'Gabriel', 'Kayan', 'Edson')),
     valor_seguro         numeric(12,2),
     percentual_comissao  numeric(5,2),
     percentual_vendedor  numeric(5,2),

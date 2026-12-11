@@ -18,6 +18,13 @@
     novo: ["Pedido de cotação", "Cotação Realizada", "Proposta Apresentada", "Follow Up", "Negócio Fechado"],
     renovacao: ["Pedido de renovação", "Renovação Realizada", "Proposta Apresentada", "Follow Up", "Negócio Fechado"]
   };
+  // Alguns vendedores têm equipe interna dividida por colaborador — a
+  // coluna só aparece pra quem está listado aqui, com as opções do
+  // próprio vendedor (cada um com seu time, não é uma lista única).
+  var COLABORADORES_POR_VENDEDOR = {
+    "Cerol Car": ["Julio", "Matheus", "Cícero", "Gabriel", "Kayan"],
+    "Rota 407": ["Edson", "Matheus"]
+  };
   var state = {
     session: null, perfil: null, vendedores: [], comissoes: [], tarefas: [], vendorAberto: null, vendorInfoId: null,
     cobrancaClientes: [], parcelas: [], cbClientesExcluidos: [], cbParcelasExcluidas: [], cbForma: "Boleto seguradora", cbModalClienteId: null, cbEditingParcelaId: null, cbSearchTerm: "", cbFilterSeguradora: "", cbFilterCorretor: "", cbFilterForma: "",
@@ -540,9 +547,10 @@
       .filter(function (c) { return c.vendedor_id === vendor.id; })
       .sort(function (a, b) { return (a.data || "").localeCompare(b.data || ""); });
 
-    // A coluna de colaborador (Julio/Matheus/Cícero/Gabriel) é só pra
-    // Cerol Car — outros vendedores não têm essa divisão de equipe.
-    var mostrarColaborador = vendor.nome === "Cerol Car";
+    // A coluna de colaborador só aparece pra vendedores com equipe
+    // dividida (ver COLABORADORES_POR_VENDEDOR) — os demais não têm.
+    var opcoesColaborador = COLABORADORES_POR_VENDEDOR[vendor.nome];
+    var mostrarColaborador = !!opcoesColaborador;
 
     var table = document.createElement("table");
     table.className = "commissions";
@@ -589,7 +597,7 @@
         var tdColab = document.createElement("td");
         var colabSelect = document.createElement("select");
         colabSelect.className = "cb-input";
-        ["", "Julio", "Matheus", "Cícero", "Gabriel", "Kayan"].forEach(function (opt) {
+        [""].concat(opcoesColaborador).forEach(function (opt) {
           var o = document.createElement("option");
           o.value = opt;
           o.textContent = opt || "não informado";
@@ -650,7 +658,7 @@
     if (mostrarColaborador) {
       colabInput = document.createElement("select");
       colabInput.className = "val";
-      ["", "Julio", "Matheus", "Cícero", "Gabriel", "Kayan"].forEach(function (opt) {
+      [""].concat(opcoesColaborador).forEach(function (opt) {
         var o = document.createElement("option");
         o.value = opt;
         o.textContent = opt || "Colaborador";
